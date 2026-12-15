@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#390d20">
+  <title>ذكرياتنا | ZEKRAYATNA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div id="toast" class="toast" role="status"></div>
+
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card glass">
+      <div class="brand-mark"><span>♥</span></div>
+      <p class="eyebrow">كل لحظة تستحق أن تبقى</p>
+      <h1>ذكرياتنا</h1>
+      <p class="brand-sub">مساحتك الآمنة لحفظ أجمل الحكايات</p>
+      <div class="auth-tabs">
+        <button class="tab active" data-auth-tab="login">تسجيل الدخول</button>
+        <button class="tab" data-auth-tab="register">إنشاء حساب</button>
+      </div>
+      <form id="authForm">
+        <label id="nameWrap" class="field hidden">الاسم
+          <input id="displayName" type="text" autocomplete="name" placeholder="اكتب اسمك">
+        </label>
+        <label class="field">البريد الإلكتروني
+          <input id="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+        </label>
+        <label class="field">كلمة المرور
+          <input id="password" type="password" autocomplete="current-password" placeholder="6 أحرف على الأقل" minlength="6" required>
+        </label>
+        <button id="authSubmit" class="btn primary full" type="submit">دخول إلى ذكرياتنا <span>←</span></button>
+      </form>
+      <p class="auth-note">ذكرياتك الخاصة تظل خاصة بك. ❤️</p>
+    </div>
+  </section>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar glass">
+      <a class="brand small-brand" href="#"><span class="brand-mark mini">♥</span><span>ذكرياتنا<small>ZEKRAYATNA</small></span></a>
+      <div class="user-mini"><div id="avatar" class="avatar">ذ</div><div><strong id="sideName">صديقنا</strong><small id="sideEmail"></small></div></div>
+      <nav class="nav">
+        <button class="nav-btn active" data-view="home"><span>⌂</span> الرئيسية</button>
+        <button class="nav-btn" data-view="memories"><span>♡</span> ذكرياتي</button>
+        <button class="nav-btn" data-view="add"><span>＋</span> أضف ذكرى</button>
+        <button class="nav-btn" data-view="community"><span>♧</span> المجتمع</button>
+        <button class="nav-btn" data-view="groups"><span>♧</span> مجموعاتي</button>
+        <button class="nav-btn" data-view="profile"><span>◉</span> حسابي</button>
+      </nav>
+      <button id="logoutBtn" class="logout-btn">↪ تسجيل الخروج</button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">مساحة مليانة حكايات</p><h2 id="pageTitle">أهلاً بيك في ذكرياتنا</h2></div>
+        <div class="top-actions"><span class="live-dot"></span><span>مساحتك الشخصية</span><div id="topAvatar" class="avatar small">ذ</div></div>
+      </header>
+
+      <section id="view-home" class="view active">
+        <div class="hero glass">
+          <div class="hero-copy"><span class="pill">✦ لحظات لا تُنسى</span><h1>بعض اللحظات<br><em>تستحق أن تعيش للأبد.</em></h1><p>اجمع صورك وحكاياتك وأيامك الجميلة في مكان واحد، وارجع لها كل ما تحب.</p><button class="btn primary" data-go="add">احفظ ذكرى جديدة <span>←</span></button></div>
+          <div class="hero-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="memory-photo">♥<small>لحظاتنا الجميلة</small></div><span class="spark s1">✦</span><span class="spark s2">✧</span></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card glass"><span>♡</span><small>كل ذكرياتي</small><strong id="statAll">0</strong></article>
+          <article class="stat-card glass"><span>🔒</span><small>ذكريات خاصة</small><strong id="statPrivate">0</strong></article>
+          <article class="stat-card glass"><span>🌍</span><small>ذكريات منشورة</small><strong id="statPublic">0</strong></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">من ألبومك</p><h3>أحدث الذكريات</h3></div><button class="text-btn" data-go="memories">عرض الكل ←</button></div>
+        <div id="recentMemories" class="memory-grid"></div>
+      </section>
+
+      <section id="view-memories" class="view">
+        <div class="section-heading"><div><p class="eyebrow">ألبومك الشخصي</p><h3>ذكرياتي</h3><p class="muted">الذكريات الخاصة لا تظهر إلا لحسابك.</p></div><button class="btn primary" data-go="add">＋ أضف ذكرى</button></div>
+        <div id="myMemories" class="memory-grid"></div>
+      </section>
+
+      <section id="view-add" class="view">
+        <div class="section-heading"><div><p class="eyebrow">احتفظ باللحظة</p><h3>إضافة ذكرى جديدة</h3></div></div>
+        <form id="memoryForm" class="form-card glass">
+          <label class="field">عنوان الذكرى<input id="memoryTitle" required maxlength="90" placeholder="مثلاً: يوم مش هننساه"></label>
+          <label class="field">احكي لنا الحكاية<textarea id="memoryText" rows="5" maxlength="3000" placeholder="اكتب تفاصيل اللحظة..."></textarea></label>
+          <div class="form-row">
+            <label class="field">تاريخ الذكرى<input id="memoryDate" type="date"></label>
+            <label class="field">خصوصية الذكرى<select id="memoryPrivacy"><option value="private">خاصة بي فقط 🔒</option><option value="public">مشاركة مع المجتمع 🌍</option></select></label>
+          </div>
+          <label class="field">صورة أو فيديو (حتى 20 ميجابايت)<input id="memoryFile" type="file" accept="image/*,video/*"></label>
+          <div id="uploadHint" class="upload-hint">يمكنك حفظ الذكرى بدون ملف وسائط.</div>
+          <button id="saveMemoryBtn" class="btn primary" type="submit">حفظ الذكرى ♥</button>
+        </form>
+      </section>
+
+      <section id="view-community" class="view">
+        <div class="section-heading"><div><p class="eyebrow">لحظات يشاركها الآخرون</p><h3>مجتمع ذكرياتنا</h3><p class="muted">هنا تظهر الذكريات التي اختار أصحابها مشاركتها.</p></div></div>
+        <div id="communityMemories" class="memory-grid"></div>
+      </section>
+
+      <section id="view-groups" class="view">
+        <div class="section-heading"><div><p class="eyebrow">ذكريات مع ناسك</p><h3>مجموعاتي</h3></div></div>
+        <div class="group-create glass">
+          <h4>إنشاء مجموعة جديدة</h4><p class="muted">أنشئ مجموعة وشارك رمز الدعوة مع أصدقائك.</p>
+          <form id="groupForm" class="inline-form"><input id="groupName" required maxlength="60" placeholder="اسم المجموعة"><button class="btn primary" type="submit">إنشاء المجموعة</button></form>
+        </div>
+        <div id="groupsList" class="groups-list"></div>
+        <div class="group-create glass join-box"><h4>الانضمام لمجموعة</h4><form id="joinGroupForm" class="inline-form"><input id="inviteCode" required placeholder="أدخل رمز الدعوة"><button class="btn secondary" type="submit">انضمام</button></form></div>
+      </section>
+
+      <section id="view-profile" class="view">
+        <div class="section-heading"><div><p class="eyebrow">بياناتك</p><h3>حسابي</h3></div></div>
+        <div class="form-card glass profile-card"><div id="profileAvatar" class="avatar profile-avatar">ذ</div><label class="field">الاسم<input id="profileName" maxlength="60"></label><label class="field">البريد الإلكتروني<input id="profileEmail" disabled></label><button id="saveProfileBtn" class="btn primary">حفظ التعديلات</button></div>
+      </section>
+    </main>
+  </div>
+  <div id="modal" class="modal hidden"><div class="modal-backdrop" data-close-modal></div><div class="modal-card glass"><button class="modal-close" data-close-modal>×</button><div id="modalContent"></div></div></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
